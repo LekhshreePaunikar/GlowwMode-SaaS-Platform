@@ -1,0 +1,62 @@
+{% extends 'admin/base.html' %}
+{% set active_page = 'users' %}
+{% block title %}Manage Users - GlowwMode Admin{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0">Registered Users</h4>
+  <span class="badge bg-secondary fs-6">{{ users|length }} users</span>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Height</th>
+            <th>Weight</th>
+            <th>Fitness Goal</th>
+            <th>Activity Level</th>
+            <th>Joined</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for user in users %}
+            <tr>
+              <td class="text-muted small">{{ user.id }}</td>
+              <td class="fw-semibold">{{ user.username }}</td>
+              <td class="text-muted small">{{ user.email }}</td>
+              <td class="small">
+                {{ (user.profile.height_cm | string + ' cm') if user.profile and user.profile.height_cm else '-' }}
+              </td>
+              <td class="small">
+                {{ (user.profile.weight_kg | string + ' kg') if user.profile and user.profile.weight_kg else '-' }}
+              </td>
+              <td class="small">
+                {{ user.profile.fitness_goal.replace('_',' ').title() if user.profile and user.profile.fitness_goal else '-' }}
+              </td>
+              <td class="small">
+                {{ user.profile.activity_level.replace('_',' ').title() if user.profile and user.profile.activity_level else '-' }}
+              </td>
+              <td class="text-muted small">{{ user.created_at.strftime('%b %d, %Y') }}</td>
+              <td>
+                <a href="{{ url_for('admin.user_detail', user_id=user.id) }}"
+                   class="btn btn-sm btn-outline-primary">View Details</a>
+              </td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="9" class="text-center text-muted py-4">No registered users yet.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

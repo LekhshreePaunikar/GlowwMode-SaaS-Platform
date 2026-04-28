@@ -1,0 +1,67 @@
+/*  User Dashboard Styles */
+
+/* Navbar */
+.navbar-dark.bg-primary {
+  background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 100%) !important;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+  color: rgba(255,255,255,.8);
+  font-size: 0.875rem;
+  padding: .5rem .75rem;
+  border-radius: .375rem;
+  transition: background .15s, color .15s;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link.active {
+  color: #fff;
+  background: rgba(255,255,255,.15);
+}
+
+/* Feed Cards */
+.feed-card {
+  border: 1px solid #e5e7eb;
+  border-radius: .75rem;
+  transition: box-shadow .2s, transform .2s;
+}
+
+.feed-card:hover {
+  box-shadow: 0 8px 20px rgba(0,0,0,.1);
+  transform: translateY(-2px);
+}
+
+.feed-card video,
+.feed-card audio {
+  border-radius: .5rem;
+}
+
+/* Message Cards */
+.message-card {
+  border: 1px solid #e5e7eb;
+  border-radius: .75rem;
+  transition: box-shadow .2s;
+}
+
+.message-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+.message-content {
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+/* Profile Page */
+.profile-section h6 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #6b7280;
+  margin-bottom: 1rem;
+}
+
+/* Footer */
+.footer {
+  font-size: 0.82rem;
+}

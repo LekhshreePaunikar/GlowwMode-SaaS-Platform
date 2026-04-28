@@ -1,0 +1,50 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fw-bold fs-5" href="{{ url_for('admin.dashboard') }}">
+      <i class="fa-solid fa-gear text-white me-2"></i> GlowwMode Admin
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="adminNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link {% if active_page == 'dashboard' %}active{% endif %}"
+             href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if active_page == 'users' %}active{% endif %}"
+             href="{{ url_for('admin.users') }}">Users</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if active_page == 'workouts' %}active{% endif %}"
+             href="{{ url_for('admin.workouts') }}">Workouts</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if active_page == 'nutrition' %}active{% endif %}"
+             href="{{ url_for('admin.nutrition_plans') }}">Nutrition Plans</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if active_page == 'messages' %}active{% endif %}"
+             href="{{ url_for('admin.messages') }}">Messages</a>
+        </li>
+      </ul>
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#"
+             id="adminDropdown" role="button" data-bs-toggle="dropdown">
+            <span class="avatar-circle avatar-admin">{{ current_user.username[0].upper() }}</span>
+            <span class="d-none d-md-inline text-light">{{ current_user.username }}</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+            <li><span class="dropdown-item-text text-muted small">Admin Account</span></li>
+            <li><hr class="dropdown-divider"/></li>
+            <li>
+              <a class="dropdown-item text-danger" href="{{ url_for('auth.logout') }}">Logout</a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

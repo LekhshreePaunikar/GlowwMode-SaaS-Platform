@@ -1,0 +1,52 @@
+{% extends 'admin/base.html' %}
+{% set active_page = 'workouts' %}
+{% block title %}{{ 'Edit' if workout else 'Add' }} Workout - GlowwMode Admin{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+  <a href="{{ url_for('admin.workouts') }}" class="btn btn-sm btn-outline-secondary">&larr; Back to Workouts</a>
+</div>
+
+<div class="card shadow-sm" style="max-width:680px;">
+  <div class="card-header bg-white fw-semibold pt-3 border-bottom-0">
+    {{ 'Edit Workout' if workout else 'Add New Workout' }}
+  </div>
+  <div class="card-body">
+    <form method="POST" enctype="multipart/form-data"
+          action="{{ url_for('admin.workout_edit', workout_id=workout.id) if workout else url_for('admin.workout_add') }}">
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Title <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" name="title" required
+               value="{{ workout.title if workout else '' }}" placeholder="Workout title"/>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Caption</label>
+        <textarea class="form-control" name="caption" rows="3"
+                  placeholder="Short description...">{{ workout.caption if workout else '' }}</textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">
+          {{ 'Replace File' if workout and workout.file_url else 'Upload File' }}
+        </label>
+        <input type="file" class="form-control" name="file" accept=".mp4,.mp3"/>
+        <div class="form-text">Allowed: MP4, MP3 (max 100 MB)</div>
+        {% if workout and workout.file_url %}
+          <div class="mt-2 text-muted small">
+            Current file: <strong>{{ workout.file_type.upper() if workout.file_type else 'Unknown' }}</strong>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">
+          {{ 'Update Workout' if workout else 'Add Workout' }}
+        </button>
+        <a href="{{ url_for('admin.workouts') }}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

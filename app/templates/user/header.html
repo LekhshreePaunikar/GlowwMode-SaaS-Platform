@@ -1,0 +1,49 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fw-bold fs-5" href="{{ url_for('user.dashboard') }}">
+      <i class="fa-solid fa-fire text-white me-2 fa-lg"></i> GlowwMode
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#userNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="userNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link {% if active_tab == 'dashboard' %}active{% endif %}"
+             href="{{ url_for('user.dashboard') }}">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if active_tab == 'workouts' %}active{% endif %}"
+             href="{{ url_for('user.workouts') }}">Workouts</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if active_tab == 'nutrition' %}active{% endif %}"
+             href="{{ url_for('user.nutrition_plans') }}">Nutrition</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if active_tab == 'messages' %}active{% endif %}"
+             href="{{ url_for('user.messages') }}">Messages</a>
+        </li>
+      </ul>
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#"
+             id="userDropdown" role="button" data-bs-toggle="dropdown">
+            <span class="avatar-circle">{{ current_user.username[0].upper() }}</span>
+            <span class="d-none d-md-inline">{{ current_user.username }}</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+            <li>
+              <a class="dropdown-item {% if active_tab == 'profile' %}active{% endif %}"
+                 href="{{ url_for('user.profile') }}">My Profile</a>
+            </li>
+            <li><hr class="dropdown-divider"/></li>
+            <li>
+              <a class="dropdown-item text-danger" href="{{ url_for('auth.logout') }}">Logout</a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

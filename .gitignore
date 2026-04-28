@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environments
+.env
+.venv
+venv/
+env/
+ENV/
+
+# Flask
+instance/
+
+# Uploads (keep the folder structure, not actual files)
+app/static/uploads/workouts/*
+app/static/uploads/nutrition/*
+app/static/uploads/messages/*
+!app/static/uploads/workouts/.gitkeep
+!app/static/uploads/nutrition/.gitkeep
+!app/static/uploads/messages/.gitkeep
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Elastic Beanstalk
+.elasticbeanstalk/

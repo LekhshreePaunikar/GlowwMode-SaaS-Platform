@@ -1,0 +1,31 @@
+{% extends 'user/base.html' %}
+{% block title %}Messages - GlowwMode{% endblock %}
+
+{% block content %}
+<h5 class="fw-bold mb-4 text-dark">Wellness Messages</h5>
+
+{% if messages %}
+  <div class="row g-4">
+    {% for msg in messages %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card message-card h-100 shadow-sm">
+          <div class="card-body">
+            <h6 class="fw-semibold mb-1">{{ msg.title }}</h6>
+            <small class="text-muted d-block mb-3">{{ msg.created_at.strftime('%b %d, %Y') }}</small>
+            {% if msg.image_url %}
+              <img src="{{ url_for('static', filename=msg.image_url) }}"
+                   alt="{{ msg.title }}" class="img-fluid rounded mb-3" style="max-height:200px;object-fit:cover;width:100%;"/>
+            {% endif %}
+            <div class="message-content small text-dark">{{ msg.content | safe }}</div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state text-center py-5">
+    <div class="fs-1 mb-2"><i class="fa-solid fa-comments text-success"></i></div>
+    <p class="text-muted">No messages posted yet.</p>
+  </div>
+{% endif %}
+{% endblock %}

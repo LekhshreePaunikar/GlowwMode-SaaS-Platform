@@ -1,0 +1,43 @@
+{% extends 'user/base.html' %}
+{% block title %}Workouts - GlowwMode{% endblock %}
+
+{% block content %}
+<h5 class="fw-bold mb-4 text-dark">Workouts</h5>
+
+{% if workouts %}
+  <div class="row g-4">
+    {% for w in workouts %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card feed-card h-100 shadow-sm">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="badge bg-primary">Workout</span>
+              <small class="text-muted">{{ w.created_at.strftime('%b %d, %Y') }}</small>
+            </div>
+            <h6 class="fw-semibold mb-1">{{ w.title }}</h6>
+            {% if w.caption %}
+              <p class="text-muted small flex-grow-1">{{ w.caption }}</p>
+            {% endif %}
+            {% if w.file_url %}
+              {% if w.file_type == 'mp4' %}
+                <video controls class="w-100 rounded mt-2" style="max-height:250px;">
+                  <source src="{{ url_for('static', filename=w.file_url) }}" type="video/mp4"/>
+                </video>
+              {% elif w.file_type == 'mp3' %}
+                <audio controls class="w-100 mt-2">
+                  <source src="{{ url_for('static', filename=w.file_url) }}" type="audio/mpeg"/>
+                </audio>
+              {% endif %}
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state text-center py-5">
+    <div class="fs-1 mb-2"><i class="fa-solid fa-dumbbell text-primary"></i></div>
+    <p class="text-muted">No workouts available yet.</p>
+  </div>
+{% endif %}
+{% endblock %}

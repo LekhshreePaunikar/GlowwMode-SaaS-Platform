@@ -1,0 +1,105 @@
+/* Admin Dashboard Styles */
+
+/* Navbar */
+.navbar-dark.bg-dark {
+  background: #111827 !important;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+  color: rgba(255,255,255,.7);
+  font-size: 0.875rem;
+  padding: .5rem .75rem;
+  border-radius: .375rem;
+  transition: background .15s, color .15s;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link.active {
+  color: #fff;
+  background: rgba(255,255,255,.12);
+}
+
+/* KPI Cards */
+.kpi-card {
+  border-radius: .875rem;
+  border: none;
+  transition: transform .2s, box-shadow .2s;
+  text-decoration: none;
+}
+
+.kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.12) !important;
+}
+
+.kpi-users   { background: linear-gradient(135deg, #ede9fe, #ddd6fe); }
+.kpi-workouts{ background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+.kpi-nutrition{background: linear-gradient(135deg, #dcfce7, #bbf7d0); }
+.kpi-messages{ background: linear-gradient(135deg, #fef9c3, #fef08a); }
+
+.kpi-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.kpi-number {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #111827;
+  line-height: 1;
+}
+
+.kpi-label {
+  font-size: 0.8rem;
+  color: #4b5563;
+  font-weight: 500;
+  margin-top: .25rem;
+}
+
+/* Avatar Large (user detail) */
+.avatar-lg {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Stat Box */
+.stat-box {
+  background: #f9fafb;
+  border-radius: .5rem;
+  padding: .625rem .75rem;
+  border: 1px solid #f3f4f6;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: #9ca3af;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #111827;
+  margin-top: .1rem;
+}
+
+/* Rich Text Toolbar */
+.rich-text-toolbar .btn {
+  font-size: 0.8rem;
+  padding: .2rem .55rem;
+}
+
+/* Admin table row striped archived */
+.table-secondary td {
+  color: #9ca3af !important;
+}

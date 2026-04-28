@@ -1,0 +1,99 @@
+{% extends 'user/base.html' %}
+{% block title %}Dashboard - GlowwMode{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+
+  <!-- LEFT: Content Feed -->
+  <div class="col-lg-8">
+    <h5 class="fw-bold mb-3 text-dark">Latest Content</h5>
+
+    {% if feed %}
+      {% for entry in feed %}
+        {% set item = entry.item %}
+        <div class="card feed-card shadow-sm mb-4">
+          <div class="card-body">
+
+            {% if entry.type == 'workout' %}
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="badge bg-primary">Workout</span>
+                <small class="text-muted">{{ item.created_at.strftime('%b %d, %Y') }}</small>
+              </div>
+              <h6 class="fw-semibold card-title mb-1">{{ item.title }}</h6>
+              {% if item.caption %}
+                <p class="text-muted small mb-3">{{ item.caption }}</p>
+              {% endif %}
+              {% if item.file_url %}
+                {% if item.file_type == 'mp4' %}
+                  <video controls class="w-100 rounded" style="max-height:320px;">
+                    <source src="{{ url_for('static', filename=item.file_url) }}" type="video/mp4"/>
+                    Your browser does not support the video tag.
+                  </video>
+                {% elif item.file_type == 'mp3' %}
+                  <audio controls class="w-100 mt-2">
+                    <source src="{{ url_for('static', filename=item.file_url) }}" type="audio/mpeg"/>
+                    Your browser does not support the audio tag.
+                  </audio>
+                {% endif %}
+              {% endif %}
+
+            {% elif entry.type == 'nutrition' %}
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="badge bg-success">Nutrition</span>
+                <small class="text-muted">{{ item.created_at.strftime('%b %d, %Y') }}</small>
+              </div>
+              <h6 class="fw-semibold card-title mb-1">{{ item.title }}</h6>
+              {% if item.caption %}
+                <p class="text-muted small mb-3">{{ item.caption }}</p>
+              {% endif %}
+              {% if item.file_url %}
+                {% if item.file_type == 'pdf' %}
+                  <div class="d-flex align-items-center gap-2 mt-2">
+                    <a href="{{ url_for('static', filename=item.file_url) }}" target="_blank"
+                       class="btn btn-sm btn-outline-success">View / Download PDF</a>
+                  </div>
+                {% else %}
+                  <img src="{{ url_for('static', filename=item.file_url) }}"
+                       alt="{{ item.title }}" class="img-fluid rounded mt-2" style="max-height:300px;"/>
+                {% endif %}
+              {% endif %}
+            {% endif %}
+
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty-state text-center py-5">
+        <div class="fs-1 mb-2"><i class="fa-solid fa-dumbbell text-primary"></i></div>
+        <p class="text-muted">No content available yet. Check back soon!</p>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- RIGHT: Admin Messages -->
+  <div class="col-lg-4">
+    <h5 class="fw-bold mb-3 text-dark">Wellness Messages</h5>
+    {% if messages %}
+      {% for msg in messages %}
+        <div class="card message-card shadow-sm mb-3">
+          <div class="card-body">
+            <h6 class="fw-semibold mb-1">{{ msg.title }}</h6>
+            <small class="text-muted d-block mb-2">{{ msg.created_at.strftime('%b %d, %Y') }}</small>
+            {% if msg.image_url %}
+              <img src="{{ url_for('static', filename=msg.image_url) }}"
+                   alt="{{ msg.title }}" class="img-fluid rounded mb-2"/>
+            {% endif %}
+            <div class="message-content small text-dark">{{ msg.content | safe }}</div>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty-state text-center py-4">
+        <div class="fs-2 mb-2"><i class="fa-solid fa-comments text-success"></i></div>
+        <p class="text-muted small">No messages yet.</p>
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

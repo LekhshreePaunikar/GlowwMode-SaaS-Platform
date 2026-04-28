@@ -1,0 +1,43 @@
+{% extends 'user/base.html' %}
+{% block title %}Nutrition Plans - GlowwMode{% endblock %}
+
+{% block content %}
+<h5 class="fw-bold mb-4 text-dark">Nutrition Plans</h5>
+
+{% if nutrition_plans %}
+  <div class="row g-4">
+    {% for n in nutrition_plans %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card feed-card h-100 shadow-sm">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="badge bg-success">Nutrition</span>
+              <small class="text-muted">{{ n.created_at.strftime('%b %d, %Y') }}</small>
+            </div>
+            <h6 class="fw-semibold mb-1">{{ n.title }}</h6>
+            {% if n.caption %}
+              <p class="text-muted small flex-grow-1">{{ n.caption }}</p>
+            {% endif %}
+            {% if n.file_url %}
+              {% if n.file_type == 'pdf' %}
+                <div class="mt-auto pt-2">
+                  <a href="{{ url_for('static', filename=n.file_url) }}" target="_blank"
+                     class="btn btn-sm btn-outline-success w-100">View / Download PDF</a>
+                </div>
+              {% else %}
+                <img src="{{ url_for('static', filename=n.file_url) }}"
+                     alt="{{ n.title }}" class="img-fluid rounded mt-2"/>
+              {% endif %}
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state text-center py-5">
+    <div class="fs-1 mb-2"><i class="fa-solid fa-utensils text-success"></i></div>
+    <p class="text-muted">No nutrition plans available yet.</p>
+  </div>
+{% endif %}
+{% endblock %}
